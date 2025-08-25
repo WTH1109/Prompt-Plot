@@ -1,0 +1,167 @@
+{
+  "项目概述": "超声医学影像AI数据处理和生成系统，包含数据获取、特征提取、数据集构建、JSON生成、提示词生成等模块",
+  "提示词模板": {
+    "数据库任务描述模板": {
+      "说明": "用于生成数据集任务描述的基础模板",
+      "模板内容": {
+        "dataset_info": "Dataset Name: {dataset_name}, Source: {source}, URL: {url}, Size: {dataset_size}, Format: {data_format}",
+        "dataset_description": "{dataset_description}",
+        "task_objective": "{task_objective}",
+        "main_tasks": [
+          "Data Cleaning: Handle missing values, remove duplicates, standardize data format, detect and handle outliers",
+          "Feature Engineering: Feature selection, transformation, scaling, create new features",
+          "Model Training: Data splitting (train/validation/test), model selection, hyperparameter tuning, model training",
+          "Result Evaluation: Model performance evaluation, result visualization, model interpretation, deployment recommendations"
+        ],
+        "evaluation_metrics": {
+          "primary_metric": "{primary_metric}",
+          "secondary_metrics": "{secondary_metrics}"
+        },
+        "tech_stack": {
+          "programming_language": "Python",
+          "data_processing": "Pandas, NumPy",
+          "machine_learning": "Scikit-learn, XGBoost",
+          "deep_learning": "TensorFlow, PyTorch",
+          "visualization": "Matplotlib, Seaborn",
+          "deployment": "Flask, FastAPI"
+        },
+        "expected_results": "{expected_results}",
+        "notes": "{notes}",
+        "generation_time": "{generation_time}",
+        "model_name": "{model_name}"
+      }
+    },
+    "英文提示词生成模板": {
+      "说明": "调用OpenAI模型生成英文提示词的模板",
+      "生成逻辑": "You are a linguistician. For the following original question, generate a concise, natural, and varied English response template using the placeholder '{class_value}'. Each output should use a different wording or sentence structure. Do not output anything else.",
+      "输入格式": "Original question: {original_prompt}",
+      "输出要求": "Generate a new, unique sentence template"
+    },
+    "中文提示词生成模板": {
+      "说明": "调用OpenAI模型生成中文提示词的模板",
+      "生成逻辑": "你是一名语言学家。请根据下方原始问题，生成一句简洁、自然、表达方式多样的中文回答模板，使用占位符\"{class_value}\"。每次输出都要用不同的句式或表达。不要输出其他内容。",
+      "输入格式": "原始问题: {original_prompt_chinese}",
+      "输出要求": "现在请生成一句全新且独特的句子"
+    }
+  },
+  "合成数据模板": {
+    "分类任务数据结构": {
+      "说明": "超声图像分类任务的JSON数据格式",
+      "数据格式": {
+        "id": "BENCHMARKQA{prompt_id}{case_number}",
+        "question": "<image>{question}",
+        "task": "QA",
+        "response": "{generated_response}",
+        "messages": [
+          {
+            "content": "<image>{question}",
+            "role": "user"
+          },
+          {
+            "content": "{generated_response}",
+            "role": "assistant"
+          }
+        ],
+        "images": ["{full_image_path}"],
+        "meta_info": {
+          "creator": "",
+          "describe": "Ultrasound {task_description} Assessment {case_id}"
+        }
+      }
+    },
+    "检测任务数据结构": {
+      "说明": "超声图像关键点检测任务的JSON数据格式",
+      "可见关键点回答模板_英文": [
+        "The keypoint is located at the {location}.",
+        "Ultrasound shows the keypoint at the {location}.",
+        "The keypoint position is {location}.",
+        "Visible keypoint at the {location}.",
+        "The keypoint appears at the {location}.",
+        "Ultrasound indicates the keypoint at the {location}.",
+        "The keypoint is observed at the {location}.",
+        "The keypoint is at the {location}.",
+        "The sonogram shows the keypoint at the {location}.",
+        "The keypoint is positioned at the {location}."
+      ],
+      "不可见关键点回答模板_英文": [
+        "The keypoint is not visible in the ultrasound image.",
+        "Ultrasound suggests the keypoint is not visible.",
+        "The keypoint appears to be not visible in this image.",
+        "The sonogram suggests the keypoint is not visible.",
+        "The keypoint is not visible in the current ultrasound scan."
+      ],
+      "可见关键点回答模板_中文": [
+        "关键点位于{location}。",
+        "超声显示关键点在{location}。",
+        "关键点的位置是{location}。",
+        "可见关键点在{location}。",
+        "关键点出现在{location}。",
+        "超声提示关键点在{location}。",
+        "关键点被观察到在{location}。",
+        "关键点位于{location}处。",
+        "声像图显示关键点在{location}。",
+        "关键点的定位是{location}。"
+      ],
+      "不可见关键点回答模板_中文": [
+        "关键点在超声图像中不可见。",
+        "超声提示关键点不可见。",
+        "该图像中关键点似乎不可见。",
+        "声像图提示关键点不可见。",
+        "当前超声扫描中关键点不可见。"
+      ],
+      "位置映射逻辑": {
+        "说明": "根据坐标计算关键点位置的算法",
+        "规则": {
+          "center_y < 0.45": "top",
+          "0.45 <= center_y < 0.55": "center", 
+          "center_y >= 0.55": "bottom",
+          "center_x < 0.45": "left",
+          "0.45 <= center_x < 0.55": "center",
+          "center_x >= 0.55": "right"
+        },
+        "组合逻辑": "如果x和y都是center，则返回'center'，否则返回'{x_pos} {y_pos}'"
+      }
+    },
+    "报告生成任务数据结构": {
+      "说明": "超声图像报告生成任务的JSON数据格式",
+      "特点": "直接使用Caption作为回答内容，支持解剖位置变量替换",
+      "问题格式": "原始提示词中的{anatomy_location}会被替换为实际解剖位置",
+      "回答格式": "直接使用数据集中的Caption字段"
+    },
+    "测量任务数据结构": {
+      "说明": "超声图像测量任务的JSON数据格式",
+      "特点": "使用LLM动态生成多样化的回答模板，支持类别值占位符替换"
+    }
+  },
+  "数据生成流程": {
+    "工作流引擎": "基于LangGraph的状态图工作流",
+    "处理步骤": [
+      "load_data: 从CSV文件加载案例数据和提示词",
+      "process_case: 逐个处理案例，生成JSON条目",
+      "save_results: 保存生成的JSON数据到文件"
+    ],
+    "数据分割": "自动处理训练集和测试集的分别生成",
+    "错误处理": "包含重试机制和异常处理，确保数据生成的稳定性"
+  },
+  "配置管理": {
+    "任务配置": {
+      "task_id": "任务标识符",
+      "class_key": "分类字段名",
+      "base_path": "数据基础路径",
+      "input_csv": "输入CSV文件路径",
+      "case_file_train": "训练集案例文件",
+      "case_file_test": "测试集案例文件",
+      "output_train_json": "训练集输出JSON",
+      "output_test_json": "测试集输出JSON",
+      "task_description": "任务描述"
+    },
+    "自动检测": "支持从文件路径和内容自动检测配置参数"
+  },
+  "技术特性": {
+    "多语言支持": "同时支持中英文提示词和回答生成",
+    "模板多样性": "通过LLM动态生成多样化的回答模板，避免重复",
+    "类别映射": "支持英文类别到中文的自动映射转换",
+    "批量处理": "支持大规模数据的批量处理和生成",
+    "可扩展性": "模块化设计，支持不同类型任务的扩展"
+  }
+}

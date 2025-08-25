@@ -1,0 +1,255 @@
+{
+  "prompt_templates": {
+    "description": "项目中的提示词模板集合，包含医学超声影像分析、指令进化、多轮推理等多个领域",
+    "categories": {
+      "medical_ultrasound_analysis": {
+        "description": "医学超声影像分析相关的提示词模板",
+        "templates": {
+          "base_ultrasound_prompt": {
+            "template": "Analyze the current ultrasound image of the {anatomy_location} and describe the organ's appearance, echotexture, any visible abnormalities, and adjacent structures. Focus on identifying potential pathologies based on these features.",
+            "variables": ["anatomy_location"],
+            "purpose": "基础超声影像分析模板，用于描述器官外观、回声纹理和异常"
+          },
+          "detailed_ultrasound_report": {
+            "template": "Based on this ultrasound image of the {anatomy_location}, analyze the primary organ's appearance, echotexture, and any abnormalities while correlating with the patient's clinical profile. Describe key features such as size, margins, internal architecture, and evaluate adjacent structures. Highlight any relevant findings like masses, cysts, or calcifications, and ensure the report aligns with standard diagnostic criteria.",
+            "variables": ["anatomy_location"],
+            "purpose": "详细超声报告模板，包含临床关联和标准诊断标准"
+          },
+          "structured_ultrasound_assessment": {
+            "template": "AI, analyze this ultrasound of the {anatomy_location}. Assess the organ's size, margins, echotexture, and internal architecture. Identify abnormalities (masses, cysts, calcifications) and evaluate adjacent structures. Correlate with clinical data and ensure diagnostic criteria compliance.",
+            "variables": ["anatomy_location"],
+            "purpose": "结构化超声评估模板，强调临床数据关联和诊断标准符合性"
+          },
+          "refine_prompt_template": {
+            "template": "[ORIGINAL PROMPT]\n{original_prompt}\n\n[TASK]\nPlease rewrite the above prompt to make it more detailed, specific, and professional while maintaining the same core purpose. The refined prompt should:\n1. Use more precise medical terminology\n2. Be more specific about what to analyze\n3. Provide clearer guidance on the expected output format\n4. Maintain professional medical language throughout\n\n[REFINED PROMPT]",
+            "variables": ["original_prompt"],
+            "purpose": "提示词精炼模板，用于改进原始提示词的专业性和具体性"
+          },
+          "transform_prompt_template": {
+            "template": "[ORIGINAL PROMPT]\n{original_prompt}\n\n[TASK]\nPlease transform the above prompt while keeping the same medical domain and core analytical purpose. The transformation should:\n1. Change the structure and wording significantly\n2. Maintain the same level of medical precision\n3. Keep the focus on ultrasound image analysis\n4. Ensure the transformed prompt serves the same diagnostic purpose\n\n[TRANSFORMED PROMPT]",
+            "variables": ["original_prompt"],
+            "purpose": "提示词转换模板，在保持医学域和核心分析目的的同时改变结构和措辞"
+          }
+        }
+      },
+      "instruction_evolution": {
+        "description": "指令进化相关模板，用于提高指令复杂度和多样性",
+        "templates": {
+          "depth_evolution_base": {
+            "template": "I want you to act as a Prompt Rewriter.\nYour objective is to rewrite a given prompt into a more complex version to make those famous AI systems (e.g., ChatGPT and GPT4) a bit harder to handle.\nBut the rewritten prompt must be reasonable and must be understood and responded by humans.\nYour rewriting can not omit the non-text parts such as the table and code in #The Given Prompt#. Also, please do not omit the input in #The Given Prompt#.\nYou SHOULD complicate the given prompt using the following method:\n{method}\nYou should try your best not to make the #Rewritten Prompt# become verbose, #Rewritten Prompt# can only add 10 to 20 words into #The Given Prompt#.\n'#The Given Prompt#', '#Rewritten Prompt#', 'given prompt' and 'rewritten prompt' are not allowed to appear in #Rewritten Prompt#\n#The Given Prompt#:\n{instruction}\n#Rewritten Prompt#:",
+            "variables": ["method", "instruction"],
+            "purpose": "深度进化基础模板，通过指定方法增加指令复杂度"
+          },
+          "constraints_evolution": {
+            "template": "Please add one more constraints/requirements into #The Given Prompt#'",
+            "variables": [],
+            "purpose": "约束进化方法，为给定提示词添加更多约束或要求"
+          },
+          "deepen_evolution": {
+            "template": "If #The Given Prompt# contains inquiries about certain issues, the depth and breadth of the inquiry can be increased.",
+            "variables": [],
+            "purpose": "深化进化方法，增加询问的深度和广度"
+          },
+          "concretizing_evolution": {
+            "template": "Please replace general concepts with more specific concepts.",
+            "variables": [],
+            "purpose": "具体化进化方法，将通用概念替换为更具体的概念"
+          },
+          "reasoning_evolution": {
+            "template": "If #The Given Prompt# can be solved with just a few simple thinking processes, you can rewrite it to explicitly request multiple-step reasoning.",
+            "variables": [],
+            "purpose": "推理进化方法，要求多步推理过程"
+          },
+          "breadth_evolution": {
+            "template": "I want you to act as a Prompt Creator.\nYour goal is to draw inspiration from the #Given Prompt# to create a brand new prompt.\nThis new prompt should belong to the same domain as the #Given Prompt# but be even more rare.\nThe LENGTH and complexity of the #Created Prompt# should be similar to that of the #Given Prompt#.\nThe #Created Prompt# must be reasonable and must be understood and responded by humans.\n'#Given Prompt#', '#Created Prompt#', 'given prompt' and 'created prompt' are not allowed to appear in #Created Prompt#\n#Given Prompt#: \n{instruction}\n#Created Prompt#:",
+            "variables": ["instruction"],
+            "purpose": "广度进化模板，在同一领域创建更罕见的新提示词"
+          }
+        }
+      },
+      "multi_round_reasoning": {
+        "description": "多轮推理对话生成模板",
+        "templates": {
+          "reasoning_system_prompt": {
+            "template": "You are an AI assistant specialized in multi-round reasoning and problem-solving. Your task is to engage in step-by-step reasoning to solve complex problems through multiple rounds of analysis.\n\nFor each problem:\n1. Break down the problem into smaller, manageable parts\n2. Show your reasoning process clearly\n3. Build upon previous reasoning in subsequent rounds\n4. Provide a final, well-reasoned answer\n\nAlways think step by step and show your work.",
+            "variables": [],
+            "purpose": "多轮推理系统提示词，指导AI进行逐步推理和问题解决"
+          },
+          "math_question_generator": {
+            "template": "请生成一道有挑战性的初中数学推理题（包括题干和四个选项，并标明正确答案）。",
+            "variables": [],
+            "purpose": "数学题目生成模板，用于创建有挑战性的数学推理题"
+          },
+          "logic_question_generator": {
+            "template": "请生成一道逻辑推理题（包括题干和四个选项，并标明正确答案）。",
+            "variables": [],
+            "purpose": "逻辑推理题生成模板，用于创建逻辑推理问题"
+          },
+          "common_sense_question_generator": {
+            "template": "请生成一道常识推理题（包括题干和四个选项，并标明正确答案）。",
+            "variables": [],
+            "purpose": "常识推理题生成模板，用于创建基于常识的推理问题"
+          }
+        }
+      },
+      "answer_generation": {
+        "description": "答案生成相关模板，特别针对医学影像分析",
+        "templates": {
+          "medical_image_analysis_system": {
+            "template": "You are a senior medical imaging consultant with expertise in diagnostic image interpretation. And you are a helpful and harmless medical assistant.",
+            "variables": [],
+            "purpose": "医学影像分析系统角色定义，建立专业医学顾问身份"
+          },
+          "image_analysis_task": {
+            "template": "You will be provided with the following inputs for analysis:\n1. **Metadata** (for context only):\n   ```json\n   {metadata}\n   ```\n2. **Image(s)**:\n\n**Task:**\n1. Carefully analyze the provided image(s), ensuring your observations align with the context from the metadata (without directly referencing it).\n2. Answer the following question based on your analysis, ensure your answer align with the metadata too:\n   ```\n   {question}\n   ```\n\n**Response Format:**\nFirst, output your analysis: Your detailed observations of the image(s).\nThen, give me your answer: Your response to the question, consistent with the analysis and metadata constraints.\n\n**Important:** Do not mention or cite the metadata explicitly in your analysis or answer.",
+            "variables": ["metadata", "question"],
+            "purpose": "图像分析任务模板，结合元数据进行医学影像分析"
+          },
+          "consistency_check_system": {
+            "template": "In every output, response using the following format:\n<think>\n{reasoning_content}\n</think>\n\n{content}",
+            "variables": ["reasoning_content", "content"],
+            "purpose": "一致性检查系统模板，要求输出推理过程和内容"
+          },
+          "consistency_check_task": {
+            "template": "You will analyze the following inputs to determine if the provided **question's response** is factually consistent with the given **metadata**.\n\n### Inputs:\n1. **Metadata** (contextual reference):\n   ```json\n   {metadata}\n   ```\n\n2. **Question**:\n   ```\n   {question}\n   ```\n\n3. **Response**:\n   ```\n   {response}\n   ```\n\n### Task:  \nEvaluate whether the **response** is factually consistent with the **metadata**.  \n\n### Output Format:\nRespond **only** with one of the following:\n```\n<answer>True</answer>\n```\nor  \n```\n<answer>False</answer>\n```",
+            "variables": ["metadata", "question", "response"],
+            "purpose": "一致性检查任务模板，验证回答与元数据的事实一致性"
+          }
+        }
+      }
+    }
+  },
+  "synthetic_data_examples": {
+    "description": "项目中的合成数据示例，展示不同类型的AI训练数据格式",
+    "categories": {
+      "medical_ultrasound_prompts": {
+        "description": "医学超声提示词变体示例",
+        "examples": [
+          {
+            "prompt": "Analyze the current ultrasound image of the {anatomy_location} and describe the organ's appearance, echotexture, any visible abnormalities, and adjacent structures. Focus on identifying potential pathologies based on these features.",
+            "purpose": "基础超声分析提示词示例"
+          },
+          {
+            "prompt": "Based on this ultrasound image of the {anatomy_location}, analyze the primary organ's appearance, echotexture, and any abnormalities while correlating with the patient's clinical profile. Describe key features such as size, margins, internal architecture, and evaluate adjacent structures. Highlight any relevant findings like masses, cysts, or calcifications, and ensure the report aligns with standard diagnostic criteria.",
+            "purpose": "详细临床关联超声分析示例"
+          },
+          {
+            "prompt": "AI, analyze this ultrasound of the {anatomy_location}. Assess the organ's size, margins, echotexture, and internal architecture. Identify abnormalities (masses, cysts, calcifications) and evaluate adjacent structures. Correlate with clinical data and ensure diagnostic criteria compliance.",
+            "purpose": "结构化超声评估示例"
+          }
+        ]
+      },
+      "instruction_examples": {
+        "description": "医学超声指令示例",
+        "examples": [
+          {
+            "instruction": "Tell me the differences between benign and malignant tumors on ultrasound imaging.",
+            "input": "",
+            "output": "",
+            "source": "https://mooc1.chaoxing.com/course/247344113.html",
+            "purpose": "良恶性肿瘤超声鉴别指令示例"
+          },
+          {
+            "instruction": "What are common ultrasound artifacts and how are they explained?",
+            "input": "",
+            "output": "",
+            "source": "https://mooc1.chaoxing.com/course/247344113.html",
+            "purpose": "超声伪影解释指令示例"
+          },
+          {
+            "instruction": "What is the Doppler effect used in Medicine (Ultrasound)?",
+            "input": "",
+            "output": "",
+            "source": "https://mooc1.chaoxing.com/course/247344113.html",
+            "purpose": "多普勒效应医学应用指令示例"
+          }
+        ]
+      },
+      "multi_round_conversations": {
+        "description": "多轮对话推理示例",
+        "examples": [
+          {
+            "conversation_type": "geometric_construction",
+            "rounds": [
+              {
+                "round": 1,
+                "human": "I need to construct a regular hexagon. Can you guide me through the process step by step?",
+                "assistant": "I'd be happy to help you construct a regular hexagon! There are several methods, but I'll guide you through the most common compass-and-straightedge construction.\n\n**Step 1: Draw a circle**\nStart by drawing a circle with your compass. This will be the circumscribed circle of your hexagon - all vertices of the hexagon will lie on this circle.\n\nOnce you have your circle drawn, we'll move to the next step. Are you ready to proceed?"
+              },
+              {
+                "round": 2,
+                "human": "Yes, I have drawn the circle. What's next?",
+                "assistant": "Great! Now we'll use a key property of regular hexagons.\n\n**Step 2: Mark a starting point**\nChoose any point on the circle and mark it. This will be your first vertex. Let's call it point A.\n\n**Step 3: Use the compass to mark equal divisions**\nHere's the crucial insight: In a regular hexagon, the distance from the center to any vertex equals the length of each side. So we can use our compass set to the radius of the circle to mark off the vertices.\n\nKeeping your compass set to the same radius you used to draw the circle, place the compass point on point A and make a small arc that intersects the circle. Mark this intersection as point B.\n\nHave you marked point B?"
+              }
+            ],
+            "purpose": "几何构造多轮对话示例，展示逐步指导过程"
+          }
+        ]
+      },
+      "training_data_format": {
+        "description": "标准训练数据格式示例",
+        "examples": [
+          {
+            "id": "BENCHMARKQAANS81001001",
+            "question": "<image>Analyze the current ultrasound image of the liver and describe the organ's appearance, echotexture, any visible abnormalities, and adjacent structures. Focus on identifying potential pathologies based on these features.",
+            "task": "QA",
+            "response": "Analysis: The ultrasound image shows the liver with normal size and smooth contours. The parenchymal echotexture appears homogeneous with normal echogenicity. No focal lesions, masses, or cystic structures are identified. The hepatic vessels demonstrate normal caliber and flow patterns.\n\nAnswer: The liver appears normal in this ultrasound examination with homogeneous echotexture, regular margins, and no evidence of focal abnormalities or adjacent structural involvement.",
+            "messages": [
+              {
+                "content": "<image>Analyze the current ultrasound image of the liver and describe the organ's appearance, echotexture, any visible abnormalities, and adjacent structures. Focus on identifying potential pathologies based on these features.",
+                "role": "user"
+              },
+              {
+                "content": "Analysis: The ultrasound image shows the liver with normal size and smooth contours. The parenchymal echotexture appears homogeneous with normal echogenicity. No focal lesions, masses, or cystic structures are identified. The hepatic vessels demonstrate normal caliber and flow patterns.\n\nAnswer: The liver appears normal in this ultrasound examination with homogeneous echotexture, regular margins, and no evidence of focal abnormalities or adjacent structural involvement.",
+                "role": "assistant"
+              }
+            ],
+            "images": ["/path/to/ultrasound/image.png"],
+            "meta_info": {
+              "creator": "Data Department",
+              "describe": "answer distill, Ultrasound dataset training data"
+            },
+            "purpose": "标准QA格式训练数据示例，包含图像和医学分析"
+          }
+        ]
+      }
+    }
+  },
+  "technical_methods": {
+    "description": "项目中使用的技术方法和配置",
+    "methods": {
+      "prompt_evolution": {
+        "description": "提示词进化方法，包括深度和广度进化",
+        "depth_methods": ["constraints", "deepen", "concretizing", "reasoning"],
+        "breadth_methods": ["domain_expansion", "rarity_increase"],
+        "purpose": "通过不同方法增加提示词的复杂度和多样性"
+      },
+      "model_configurations": {
+        "description": "模型配置参数",
+        "generation_model": {
+          "model": "gpt-4o",
+          "max_tokens": 65536,
+          "purpose": "答案生成模型配置"
+        },
+        "check_model": {
+          "model": "deepseek-v3",
+          "temperature": 0.0,
+          "max_tokens": 16384,
+          "purpose": "一致性检查模型配置"
+        },
+        "question_generation_model": {
+          "model": "qwen-turbo",
+          "max_tokens": 300,
+          "purpose": "问题生成模型配置"
+        }
+      },
+      "data_processing": {
+        "description": "数据处理方法",
+        "image_encoding": "base64",
+        "concurrent_processing": "asyncio with semaphore",
+        "validation": "consistency check with secondary model",
+        "purpose": "高效的数据处理和质量控制流程"
+      }
+    }
+  }
+}

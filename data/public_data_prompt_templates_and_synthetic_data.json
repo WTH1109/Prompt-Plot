@@ -1,0 +1,206 @@
+{
+  "医学超声图像多模态问答数据集提示词模板与合成数据总结": {
+    "项目概述": "本项目旨在生成用于医学超声图像分析的多模态问答数据集，包含四个主要任务类型：分类、检测、报告生成和测量任务。每个任务都有相应的提示词模板和合成数据示例。",
+    "数据集任务类型": {
+      "分类任务(Classification)": {
+        "任务描述": "胎儿超声图像解剖平面分类，识别图像中的主要解剖结构",
+        "目标类别": ["fetal abdomen", "fetal femur", "fetal brain", "fetal thorax", "maternal cervix", "other"],
+        "提示词模板示例": [
+          {
+            "template_id": "3001",
+            "category": "Analysis-Oriented",
+            "type": "Comprehensive Feature Analysis",
+            "prompt": "As a radiologist analyzing a single fetal ultrasound image, evaluate the visualized anatomical features (e.g., stomach, long bone, ventricles, heart, cervical structure) to identify the primary anatomical structure, and provide the classification as fetal abdomen, fetal femur, fetal brain, fetal thorax, maternal cervix, or other."
+          },
+          {
+            "template_id": "3002", 
+            "category": "Analysis-Oriented",
+            "type": "Fetal Abdomen Analysis",
+            "prompt": "You are a radiologist tasked with classifying a single fetal ultrasound image by focusing on features like the stomach or umbilical vein to identify if the primary structure is the fetal abdomen, and classify it as fetal abdomen, fetal femur, fetal brain, fetal thorax, maternal cervix, or other."
+          },
+          {
+            "template_id": "3003",
+            "category": "Analysis-Oriented", 
+            "type": "Pattern Recognition",
+            "prompt": "As a radiologist, compare the sonographic features of a single fetal ultrasound image to typical fetal imaging patterns (e.g., stomach for fetal abdomen, long bone for fetal femur, ventricles for fetal brain) to identify the primary anatomical structure, providing the result as fetal abdomen, fetal femur, fetal brain, fetal thorax, maternal cervix, or other."
+          }
+        ],
+        "响应模板库": [
+          "The ultrasound image depicts a {plane} plane.",
+          "This image is consistent with a {plane} visualization.",
+          "The ultrasound suggests a {plane} anatomical focus.",
+          "The sonographic features indicate a {plane} region.",
+          "The findings align with a {plane} imaging plane.",
+          "The final sonographic impression is {plane}.",
+          "The anatomical morphology is typical for a {plane} plane.",
+          "The diagnostic criteria align with a {plane} visualization."
+        ],
+        "合成数据示例": {
+          "id": "BENCHMARKQA3002008163",
+          "question": "<image>You are a radiologist tasked with classifying a single fetal ultrasound image by focusing on features like the stomach or umbilical vein to identify if the primary structure is the fetal abdomen, and classify it as fetal abdomen, fetal femur, fetal brain, fetal thorax, maternal cervix, or other.",
+          "task": "QA",
+          "response": "The final sonographic impression identifies fetal abdomen as the main focus.",
+          "messages": [
+            {
+              "content": "<image>You are a radiologist tasked with classifying a single fetal ultrasound image by focusing on features like the stomach or umbilical vein to identify if the primary structure is the fetal abdomen, and classify it as fetal abdomen, fetal femur, fetal brain, fetal thorax, maternal cervix, or other.",
+              "role": "user"
+            },
+            {
+              "content": "The final sonographic impression identifies fetal abdomen as the main focus.",
+              "role": "assistant"
+            }
+          ],
+          "images": ["/media/ps/data/Datasets/ultrasound/bm_pre_json/03/FETAL_Planes_US/img/case008163.png"],
+          "meta_info": {
+            "creator": "",
+            "describe": "Fetal Ultrasound Plane Assessment case008163"
+          }
+        }
+      },
+      "检测任务(Detection)": {
+        "任务描述": "超声图像中病变或特定解剖结构的空间位置检测",
+        "位置类别": ["upper left", "upper center", "upper right", "middle left", "center", "middle right", "lower left", "lower center", "lower right", "not visible"],
+        "提示词模板示例": [
+          {
+            "template_id": "80001",
+            "category": "Analysis-Oriented", 
+            "type": "Detailed Feature Analysis",
+            "prompt": "You are a radiologist analyzing an ultrasound image of {anatomy_location}. Examine anatomical landmarks, lesion characteristics (e.g., size, echogenicity), and their position relative to image boundaries. Identify the primary location of any visible lesion(s), choosing the single most appropriate option: upper left, upper center, upper right, middle left, center, middle right, lower left, lower center, lower right, not visible. Respond with a single sentence."
+          },
+          {
+            "template_id": "80006",
+            "category": "Analysis-Oriented",
+            "type": "Step-by-Step Reasoning", 
+            "prompt": "As a radiologist, evaluate an ultrasound image of {anatomy_location} to locate any lesion(s). Follow these steps: (1) Identify anatomical landmarks; (2) Detect lesion presence; (3) Determine lesion's center relative to image boundaries; (4) Select the most appropriate location: upper left, upper center, upper right, middle left, center, middle right, lower left, lower center, lower right, not visible. Respond with a single sentence."
+          },
+          {
+            "template_id": "80002",
+            "category": "Analysis-Oriented",
+            "type": "Detailed Feature Analysis",
+            "prompt": "As a radiologist, analyze an ultrasound image of {anatomy_location}. Focus on lesion appearance (e.g., hypoechoic, irregular borders) and anatomical context. Determine the lesion's center or most prominent area relative to image boundaries, selecting one location: upper left, upper center, upper right, middle left, center, middle right, lower left, lower center, lower right, not visible. Respond with a single sentence."
+          }
+        ],
+        "响应模板库": [
+          "The primary {focus} is located in the {location} of the image.",
+          "The ultrasound shows the {focus} primarily in the {location} region.",
+          "The {focus}'s main location is in the {location} area.",
+          "The visible {focus} is predominantly in the {location} part.",
+          "The {focus} appears primarily in the {location} section.",
+          "The {focus} is not visible in the ultrasound image.",
+          "The ultrasound detects the {focus} in the {location} part.",
+          "The sonographic findings suggest the {focus} in the {location} area."
+        ],
+        "合成数据示例": {
+          "id": "BENCHMARKQA80050000188",
+          "question": "<image>As a radiologist, examine an ultrasound image of thyroid. Account for dynamic scanning. Locate the lesion, selecting one: upper left, upper center, upper right, middle left, center, middle right, lower left, lower center, lower right, not visible. Respond with a single sentence.",
+          "task": "QA",
+          "response": "The ultrasound detects a lesion in the upper center part.",
+          "messages": [
+            {
+              "content": "<image>As a radiologist, examine an ultrasound image of thyroid. Account for dynamic scanning. Locate the lesion, selecting one: upper left, upper center, upper right, middle left, center, middle right, lower left, lower center, lower right, not visible. Respond with a single sentence.",
+              "role": "user"
+            },
+            {
+              "content": "The ultrasound detects a lesion in the upper center part.",
+              "role": "assistant"
+            }
+          ],
+          "images": ["/media/ps/data/Datasets/ultrasound/bm_pre_json/04/04.DDTI/img/case000188.png"],
+          "meta_info": {
+            "creator": "",
+            "describe": "Thyroid Ultrasound Structure Detection case000188"
+          }
+        }
+      },
+      "报告生成任务(Report Generation)": {
+        "任务描述": "基于超声图像生成简洁准确的医学影像描述报告",
+        "提示词模板示例": [
+          {
+            "template_id": "10501",
+            "category": "Analysis-Oriented",
+            "type": "Comprehensive Feature Analysis",
+            "prompt": "As a radiologist analyzing an ultrasound image focused on the {anatomy_location}, evaluate all visible anatomical structures and any significant findings to generate a concise and informative caption describing the key features and observations."
+          },
+          {
+            "template_id": "10502",
+            "category": "Analysis-Oriented", 
+            "type": "Anatomical Structure Focus",
+            "prompt": "You are a radiologist tasked with analyzing an ultrasound image of the {anatomy_location}; focus on the primary anatomical structures to generate a concise caption describing their appearance and any notable findings."
+          },
+          {
+            "template_id": "10503",
+            "category": "Analysis-Oriented",
+            "type": "Pattern Recognition",
+            "prompt": "As a radiologist, compare the sonographic features of an ultrasound image of the {anatomy_location} to typical anatomical patterns to generate a concise caption highlighting the key structures and any significant abnormalities."
+          }
+        ],
+        "预定义描述模板": [
+          "Fetal phantom ultrasound image with huvf orientation",
+          "Fetal phantom ultrasound image with hdvb orientation", 
+          "Fetal phantom ultrasound image showing non-standard plane",
+          "Fetal phantom ultrasound image showing standard diagnostic plane for biparietal diameter (BPD) measurement",
+          "Fetal phantom ultrasound image showing standard diagnostic plane for abdominal circumference (AC) measurement",
+          "Fetal phantom ultrasound image showing standard diagnostic plane for femur length (FL) measurement"
+        ],
+        "数据生成特点": "使用预定义的胎儿幻像超声图像描述库，通过同义词替换和句式变换生成多样化的描述文本"
+      },
+      "测量任务(Measurement)": {
+        "任务描述": "基于心脏超声图像进行射血分数(EF)的视觉评估和数值估计",
+        "提示词模板示例": [
+          {
+            "template_id": "18051",
+            "category": "Analysis-Oriented",
+            "type": "Comprehensive EF Analysis", 
+            "prompt": "You are a radiologist analyzing a cardiac ultrasound image (echocardiogram). Estimate the Ejection Fraction (EF) by visually assessing ventricular size and contractility, providing a numerical estimate based on your impression, acknowledging this is an approximation compared to quantitative methods."
+          },
+          {
+            "template_id": "18052",
+            "category": "Analysis-Oriented",
+            "type": "Ventricular Size Focus",
+            "prompt": "As a radiologist, analyze a cardiac ultrasound image (echocardiogram), focusing on the left ventricular size to estimate the Ejection Fraction (EF) visually. Provide a numerical estimate based on your impression, recognizing it as an approximation."
+          },
+          {
+            "template_id": "18053",
+            "category": "Analysis-Oriented",
+            "type": "Contractility Pattern Analysis",
+            "prompt": "You are a radiologist examining a cardiac ultrasound image (echocardiogram). Compare the perceived left ventricular contractility to typical patterns to estimate the Ejection Fraction (EF) visually, providing a numerical estimate as an approximation."
+          }
+        ],
+        "响应模板库": [
+          "Based on visual assessment of the cardiac ultrasound, the left ventricular ejection fraction (EF) is estimated at {ef_value}%.",
+          "The echocardiogram shows a left ventricular EF of approximately {ef_value}%, assessed via eyeballing.",
+          "Visual evaluation of the cardiac ultrasound suggests an EF of {ef_value}%, based on ventricular contractility.",
+          "The estimated ejection fraction (EF) from this echocardiogram is {ef_value}%, determined by visual inspection.",
+          "Eyeballing the ventricular motion, the EF is approximately {ef_value}% in this cardiac ultrasound.",
+          "The visual impression of this cardiac ultrasound suggests an EF of {ef_value}%."
+        ],
+        "技术特点": "支持多帧心脏超声视频序列分析，通过视觉评估心室收缩功能来估算射血分数"
+      }
+    },
+    "数据生成工作流程": {
+      "步骤说明": [
+        "1. 提示词模板加载：从CSV文件中读取不同类型和类别的提示词模板",
+        "2. 案例数据处理：解析包含图像路径、解剖位置、标注信息的案例数据文件",
+        "3. 模板实例化：随机选择提示词模板，使用案例特定信息填充占位符变量",
+        "4. 响应生成：从预定义响应模板库中随机选择合适模板，根据真实标注填充内容",
+        "5. 数据结构化：将问题、答案、图像路径和元数据组织为标准JSON格式",
+        "6. 质量保证：确保生成的数据符合格式要求并包含完整的元信息"
+      ]
+    },
+    "技术特征与创新点": {
+      "模板多样性": "每个任务类型包含多种表述方式的提示词模板，确保生成数据的语言多样性",
+      "结构化输出": "所有数据遵循统一的JSON schema，包含id、question、task、response、messages、images和meta_info字段",
+      "多模态集成": "将超声图像与文本描述有机结合，支持视觉-语言联合理解任务",
+      "任务特化设计": "针对医学影像分析的不同需求（分类、检测、描述、测量）设计专门的模板体系",
+      "可扩展架构": "模板化的设计允许轻松添加新的任务类型和提示词变体",
+      "多语言支持": "部分模板提供中英文双语版本，支持跨语言研究需求"
+    },
+    "应用价值与前景": {
+      "AI模型训练": "为医学多模态大模型提供高质量的训练和评估数据",
+      "临床辅助决策": "支持开发临床超声诊断的AI辅助工具",
+      "医学教育": "可用作放射科和超声科医生的培训教材和考核工具",
+      "标准化评估": "为医学AI研究提供标准化的基准测试数据集",
+      "跨模态研究": "促进视觉-语言理解在医学领域的应用研究"
+    }
+  }
+}
